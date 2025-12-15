@@ -1,0 +1,52 @@
+<section id="loi-chung" class="py-20 bg-gray-50 relative overflow-hidden">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <span class="text-brand-green font-bold tracking-wider uppercase text-sm">Review Cực Chân Thực</span>
+            <h2 class="text-3xl md:text-4xl font-bold mt-2 text-gray-800">
+                Cộng Đồng Nói Gì Về Châu?
+            </h2>
+            <div class="w-20 h-1 bg-brand-red mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="swiper reviewSwiper pt-10">
+            <div class="swiper-wrapper">
+                {% assign reviews = site.data.reviews %}
+
+                {% for review in reviews %}
+                {% assign mod = forloop.index0 | modulo: 3 %}
+
+                {% if mod == 0 %}
+                <div class="swiper-slide grid md:grid-cols-3 gap-8 pt-10 pb-10">
+                    {% endif %}
+
+                    <div
+                        class="bg-white px-8 pb-8 pt-12 rounded-2xl shadow-lg border-t-4 border-{{ review.borderColor }} relative hover:-translate-y-2 transition duration-300 h-full flex flex-col justify-between">
+                        <div
+                            class="absolute -top-6 left-8 w-12 h-12 bg-{{ review.iconColor }} rounded-full flex items-center justify-center text-white text-2xl border-4 border-white shadow-sm">
+                            <i class="{{ review.icon }}"></i>
+                        </div>
+                        <p class="text-gray-600 italic mb-6 pt-4">{{ review.message | markdownify }}</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded-full overflow-hidden">
+                                <img src="{{ review.img }}" alt="{{ review.altText }}"
+                                    class="w-full h-full object-cover" />
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-sm">{{ review.name }}</h4>
+                                <p class="text-xs text-gray-400">{{ review.subtitle }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% if mod == 2 or forloop.last %}
+                </div>
+                {% endif %}
+
+                {% endfor %}
+            </div>
+
+            <div class="swiper-pagination mt-10"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+</section>
